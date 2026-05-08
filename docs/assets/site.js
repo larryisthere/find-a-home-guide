@@ -9,7 +9,7 @@
   if (!config.repo || !config.repoId || !config.category || !config.categoryId) {
     const notice = document.createElement("p");
     notice.className = "muted";
-    notice.textContent = "评论区已预留。完成 GitHub giscus 配置后，这里会显示讨论和补充线索。";
+    notice.textContent = "评论区已预留。完成 GitHub giscus 配置后，这里会显示讨论和点评。";
     container.appendChild(notice);
     return;
   }

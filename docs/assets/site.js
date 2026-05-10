@@ -1,12 +1,24 @@
 (function () {
-  const config = window.HOME_GUIDE_GISCUS || {};
+  const giscusConfig = window.HOME_GUIDE_GISCUS || {};
+  const analyticsConfig = window.HOME_GUIDE_ANALYTICS || {};
   const container = document.querySelector("[data-giscus-comments]");
+
+  if (analyticsConfig.cloudflareToken && !document.querySelector("script[data-cf-beacon]")) {
+    const analytics = document.createElement("script");
+    analytics.defer = true;
+    analytics.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    analytics.setAttribute(
+      "data-cf-beacon",
+      JSON.stringify({ token: analyticsConfig.cloudflareToken })
+    );
+    document.head.appendChild(analytics);
+  }
 
   if (!container) {
     return;
   }
 
-  if (!config.repo || !config.repoId || !config.category || !config.categoryId) {
+  if (!giscusConfig.repo || !giscusConfig.repoId || !giscusConfig.category || !giscusConfig.categoryId) {
     const notice = document.createElement("p");
     notice.className = "muted";
     notice.textContent = "评论区已预留。完成 GitHub giscus 配置后，这里会显示讨论和点评。";
@@ -18,10 +30,10 @@
   script.src = "https://giscus.app/client.js";
   script.async = true;
   script.crossOrigin = "anonymous";
-  script.setAttribute("data-repo", config.repo);
-  script.setAttribute("data-repo-id", config.repoId);
-  script.setAttribute("data-category", config.category);
-  script.setAttribute("data-category-id", config.categoryId);
+  script.setAttribute("data-repo", giscusConfig.repo);
+  script.setAttribute("data-repo-id", giscusConfig.repoId);
+  script.setAttribute("data-category", giscusConfig.category);
+  script.setAttribute("data-category-id", giscusConfig.categoryId);
   script.setAttribute("data-mapping", "pathname");
   script.setAttribute("data-strict", "1");
   script.setAttribute("data-reactions-enabled", "1");

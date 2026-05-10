@@ -203,6 +203,27 @@ h1 {
   bottom: 18%;
 }
 
+.pin.changxing {
+  left: 50%;
+  bottom: 10%;
+}
+
+.scene-photo {
+  width: 100%;
+  height: clamp(280px, 34vw, 430px);
+  object-fit: cover;
+  object-position: center 38%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.photo-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .section {
   padding: 38px 0;
 }
